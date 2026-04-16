@@ -1,0 +1,209 @@
+# =============================================================================
+# validate-canon.yaml
+# Design Canon Staleness Validation Recipe
+# =============================================================================
+#
+# Quarterly validation recipe that checks whether the design canon is still
+# accurate. Researches recent award winners, checks for dead/degraded apps,
+# and produces structured update recommendations for human review.
+#
+# This is a VALIDATION recipe — it produces recommendations only.
+# The human decides what changes to make.
+#
+# NOTE: Approval gates require staged mode per the recipe schema, so this
+# recipe uses a single stage with an approval gate at the end. The workflow
+# is effectively flat (3 sequential steps → human review).
+#
+# Usage:
+#   amplifier run "execute recipes/validate-canon.yaml"
+#   amplifier run "execute recipes/validate-canon.yaml with canon_path=."
+#
+# Context variables:
+#   - canon_path (optional): Path to design-canon bundle root (default: ".")
+#
+# Cadence: Run quarterly (Jan, Apr, Jul, Oct)
+#
+# Requirements:
+#   - foundation bundle (provides zen-architect agent)
+#   - Web search tool configured (for award research and app status checks)
+#   - Canon data at {{canon_path}}/data/canon.yaml
+#
+# Typical runtime: 15-30 minutes (research steps require web searches)
+#
+# =============================================================================
+# CHANGELOG
+# =============================================================================
+#
+# v1.0.0 (2026-04-15):
+#   - Initial recipe implementation
+#   - Three research/analysis steps + approval gate
+#   - Covers: recent award winners, dead/degraded apps, update recommendations
+#
+# =============================================================================
+
+name: "validate-canon"
+description: "Quarterly staleness validation for the design canon — researches recent award winners, checks for dead/degraded apps, and produces structured update recommendations for human review"
+version: "1.0.0"
+tags: ["validation", "design-canon", "quarterly", "staleness-check"]
+
+context:
+  canon_path: "."  # Path to the design-canon bundle root (default: current directory)
+
+stages:
+  - name: "research-and-analyze"
+    steps:
+      # -----------------------------------------------------------------------
+      # Step 1: Research recent award winners from the past 6 months
+      # -----------------------------------------------------------------------
+      - id: "research-award-winners"
+        agent: "foundation:zen-architect"
+        mode: "ANALYZE"
+        prompt: |
+          You are a design researcher conducting a quarterly canon validation.
+
+          First, read the current design canon at {{canon_path}}/data/canon.yaml
+          to understand what apps are already included (75 apps across Web,
+          Desktop, and Mobile) and how they are scored across 9 dimensions.
+
+          Then search the web for winners and notable entries from the PAST
+          6 MONTHS from these award programs:
+
+          1. **Awwwards Site of the Year (SOTY)** — winners and nominees
+          2. **Apple Design Awards** — all category winners
+          3. **Apple App Store Awards** — App/Game of the Year, category winners
+          4. **CSS Design Awards** — Website of the Year and notable winners
+
+          For each award-winning app you find:
+          - Note which award(s) it won and when
+          - Check whether it is already in the canon
+          - If NOT in the canon, briefly assess its design quality
+          - If already in the canon, note whether the new award affects its positioning
+
+          Produce a structured report with these sections:
+
+          **NEW WINNERS NOT IN CANON** — app name, platform, award, design assessment
+          **EXISTING CANON APPS WITH NEW AWARDS** — app name, award, implications
+          **AWARD TRENDS** — emerging design patterns or movements worth noting
+
+          DO NOT write to any files. Return your findings as text.
+        output: "award_research"
+        timeout: 900
+
+      # -----------------------------------------------------------------------
+      # Step 2: Check for dead, degraded, or acquired apps
+      # -----------------------------------------------------------------------
+      - id: "check-degraded-apps"
+        agent: "foundation:zen-architect"
+        mode: "ANALYZE"
+        prompt: |
+          You are a design researcher auditing the health of every app in the
+          design canon.
+
+          Read the current design canon at {{canon_path}}/data/canon.yaml.
+
+          For EACH app in the canon (all 75 across Web, Desktop, and Mobile),
+          search the web to investigate:
+
+          1. **Discontinued / Dead** — shut down, sunset, or abandoned?
+          2. **Acquired / Ownership Change** — new ownership that affected
+             design direction? (e.g., 1Password's Electron migration)
+          3. **Design Regression** — major redesign that degraded quality?
+             Shift from native to Electron? Community backlash?
+             Abandoned the design qualities it was canonized for?
+          4. **Significant Improvement** — major positive redesign or new
+             features that strengthen its case?
+
+          Produce a structured report:
+
+          **DEAD / DISCONTINUED** — apps that no longer exist or function
+          **DEGRADED** — apps showing design regression with evidence
+          **FLAGGED** — alive but showing concerning signals
+          **IMPROVED** — apps that have gotten better since last review
+          **HEALTHY** — confirmed still excellent (brief list is fine)
+
+          Be thorough. Check every app. Cite sources where possible.
+          DO NOT write to any files. Return your findings as text.
+        output: "degradation_research"
+        timeout: 900
+
+      # -----------------------------------------------------------------------
+      # Step 3: Synthesize findings into structured recommendations
+      # -----------------------------------------------------------------------
+      - id: "produce-recommendations"
+        agent: "foundation:zen-architect"
+        mode: "ARCHITECT"
+        depends_on: ["research-award-winners", "check-degraded-apps"]
+        prompt: |
+          You are producing final update recommendations for the design canon.
+
+          Read the current canon at {{canon_path}}/data/canon.yaml for reference.
+
+          Here are the two research inputs:
+
+          --- AWARD WINNER RESEARCH ---
+          {{award_research}}
+
+          --- APP HEALTH CHECK ---
+          {{degradation_research}}
+
+          Synthesize BOTH inputs into a single recommendation report with
+          these exact sections:
+
+          ## 1. APPS TO ADD
+          For each: app name, platform (Web/Desktop/Mobile), category,
+          proposed scores (9 dimensions, 1-5), proposed archetype, award
+          history, rationale, which existing app it might displace (if any).
+
+          ## 2. APPS TO REMOVE
+          For each: app name, current position, reason (discontinued/degraded),
+          evidence, suggested replacement (if any).
+
+          ## 3. APPS TO FLAG FOR REVIEW
+          For each: app name, concern, severity level:
+            WATCH = monitor next quarter
+            WARN = act soon
+            CRITICAL = act now
+
+          ## 4. SCORE ADJUSTMENTS
+          For each: app name, dimension(s), current → proposed score, rationale.
+
+          ## 5. CANON HEALTH SUMMARY
+          - Total apps reviewed
+          - Healthy / Flagged / Recommended additions / Recommended removals
+          - Net change (+/- N)
+          - Overall health assessment (1-2 sentences)
+
+          BE CONSERVATIVE. The canon should be stable. Only recommend changes
+          with strong evidence. A "maybe" is not sufficient for addition
+          or removal.
+
+          DO NOT write to any files. Return the complete report as text.
+        output: "recommendations"
+        timeout: 600
+
+    # -------------------------------------------------------------------------
+    # Approval Gate: Human reviews recommendations before any action
+    # -------------------------------------------------------------------------
+    approval:
+      required: true
+      prompt: |
+        ══════════════════════════════════════════════════════════════════
+          DESIGN CANON QUARTERLY VALIDATION — RECOMMENDATIONS READY
+        ══════════════════════════════════════════════════════════════════
+
+        The staleness validation has completed. Review the recommendations
+        below and decide which changes (if any) to apply manually.
+
+        {{recommendations}}
+
+        ══════════════════════════════════════════════════════════════════
+        This is a VALIDATION recipe — no changes are made automatically.
+
+        • APPROVE to acknowledge receipt and close this validation run.
+        • DENY to discard (recommendations are still in session history).
+
+        To apply changes, manually edit data/canon.yaml and
+        skills/design-canon/SKILL.md based on the recommendations above.
+        ══════════════════════════════════════════════════════════════════
+      timeout: 0        # Wait indefinitely for human review
+      default: "deny"   # Default to no action if somehow timed out

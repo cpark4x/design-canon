@@ -1,12 +1,13 @@
 ---
 bundle:
   name: design-canon
-  version: 0.1.0
-  description: Design excellence reference library — 75 top-designed apps scored, tagged, and cross-referenced for design inspiration
+  version: 0.3.0
+  description: Design excellence reference library — 75 top-designed apps scored, tagged, and cross-referenced for design inspiration and component-level study
 
 context:
   include:
     - context/design-awareness.md
+    - context/design-intelligence-integration.md
 
 tools:
   - module: tool-skills
@@ -25,9 +26,12 @@ design publications, and practitioner consensus.
 
 ## What's Inside
 
-- **9 scoring dimensions** (Visual Craft, Motion, IA, Performance Feel, Interaction Innovation, Emotional Resonance, Information Density, Content Primacy, Paradigm Originality)
-- **8 design archetypes** (Minimalist Precision, Bold & Playful, Immersive Spectacle, Information Powerhouse, Warm & Human, Developer Craft, Content Canvas, Paradigm Breaker)
-- **75 apps** each scored, tagged, and annotated with what to study
+- **75 apps** scored across **9 dimensions**, tagged with **8 archetypes**, validated against 6 award programs
+- **15 component design patterns** — actionable specs (dimensions, timing, hex colors) extracted from the best implementations
+- **10 design anti-patterns** — common traps with named exemplars that avoid them
+- **"Best For..." guides** — by app category (13) and by UI component (15)
+- **Structured YAML data** — enables computed queries ("all apps with Visual Craft ≥ 4 AND Performance Feel ≥ 4")
+- **Staleness recipe** — quarterly validation against latest award winners
 - **Cross-reference index** by dimension — find the best apps for any design quality
 
 ## Usage

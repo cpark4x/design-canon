@@ -1,0 +1,1376 @@
+# Design Canon - Structured Data (v0.3.0)
+# Machine-readable companion to SKILL.md
+# Enables computed queries, filtering, and cross-referencing
+#
+# Score methodology:
+#   5 = Explicitly listed in tables or cross-reference "Best" sections
+#   4 = Mentioned as notable strength in context, cross-ref, or archetype
+#   3 = Competent / professional baseline (default for unlisted dimensions)
+#   Scores consolidated across all list appearances (highest value wins)
+
+version: "0.3.0"
+last_validated: "2026-04-15"
+
+# ---------------------------------------------------------------------------
+# Scoring Dimensions (1-5 scale)
+# ---------------------------------------------------------------------------
+dimensions:
+  - id: vis
+    name: Visual Craft
+    description: Typography, color, composition, aesthetic originality
+  - id: mot
+    name: Motion & Delight
+    description: Animation as structural meaning, not decoration
+  - id: ia
+    name: Information Architecture
+    description: Navigation, findability, structural clarity
+  - id: perf
+    name: Performance Feel
+    description: Speed as design — response time, perceived performance
+  - id: int
+    name: Interaction Innovation
+    description: Gestures, keyboards, novel input paradigms
+  - id: emo
+    name: Emotional Resonance
+    description: Personality, warmth, emotional connection
+  - id: den
+    name: Information Density
+    description: Complex data displayed without overwhelm
+  - id: cnt
+    name: Content Primacy
+    description: UI disappears, content dominates everything
+  - id: par
+    name: Paradigm Originality
+    description: Invented the pattern everyone else now copies
+
+# ---------------------------------------------------------------------------
+# Design Archetypes
+# ---------------------------------------------------------------------------
+archetypes:
+  - id: minimalist-precision
+    name: Minimalist Precision
+    description: Clean, intentional, every pixel earned its place
+  - id: bold-and-playful
+    name: Bold & Playful
+    description: Confident color, personality, breaks category norms
+  - id: immersive-spectacle
+    name: Immersive Spectacle
+    description: Cinematic, 3D, scroll-driven, "wow" factor
+  - id: information-powerhouse
+    name: Information Powerhouse
+    description: Dense data displayed beautifully, no compromise on either
+  - id: warm-and-human
+    name: Warm & Human
+    description: Illustration, softness, emotional connection, approachable
+  - id: developer-craft
+    name: Developer Craft
+    description: Dark themes, keyboard-first, terminal-inspired, precision
+  - id: content-canvas
+    name: Content Canvas
+    description: Interface vanishes, content dominates everything
+  - id: paradigm-breaker
+    name: Paradigm Breaker
+    description: Invented the pattern everyone else now copies
+
+# ---------------------------------------------------------------------------
+# Apps (75 total — ordered by first appearance across Web → Desktop → Mobile)
+# ---------------------------------------------------------------------------
+apps:
+
+  # ==========================================================================
+  # WEB LIST (apps first appearing here)
+  # ==========================================================================
+
+  - name: Stripe
+    url: stripe.com
+    lists: [web]
+    category: Fintech
+    archetype: developer-craft
+    scores:
+      vis: 5
+      mot: 5
+      ia: 4
+      perf: 4
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Scroll-driven storytelling. Gradient craft. Typographic hierarchy on product pages."
+
+  - name: Apple.com
+    url: apple.com
+    lists: [web]
+    category: Consumer Tech
+    archetype: immersive-spectacle
+    scores:
+      vis: 5
+      mot: 5
+      ia: 4
+      perf: 4
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 5
+      par: 4
+    notes: "Cinematic scroll-driven product reveals. Skeleton screens with progressive content."
+
+  - name: Linear
+    url: linear.app
+    lists: [web, desktop]
+    category: Project Management
+    archetype: developer-craft
+    scores:
+      vis: 5
+      mot: 4
+      ia: 4
+      perf: 5
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Spawned 'Linear style' design movement. Sub-100ms optimistic UI. Cmd+K dark-mode aesthetic."
+
+  - name: Notion
+    url: notion.so
+    lists: [web, desktop]
+    category: Workspace
+    archetype: warm-and-human
+    scores:
+      vis: 3
+      mot: 3
+      ia: 5
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 5
+    notes: "Block-based document paradigm adopted industry-wide. Warm illustration + modular interface."
+
+  - name: Awwwards
+    url: awwwards.com
+    lists: [web]
+    category: Design Platform
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Design awards site that IS a showcase. Self-referential design excellence."
+
+  - name: Lusion
+    url: lusion.co
+    lists: [web]
+    category: Creative Agency
+    archetype: immersive-spectacle
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Immersive 3D WebGL browser experiences. Awwwards SOTY 2023."
+
+  - name: Immersive Garden
+    url: immersive-g.com
+    lists: [web]
+    category: Creative Studio
+    archetype: immersive-spectacle
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "WebGL interactive storytelling. Awwwards Studio of Year 2024."
+
+  - name: Locomotive
+    url: locomotive.ca
+    lists: [web]
+    category: Creative Agency
+    archetype: immersive-spectacle
+    scores:
+      vis: 4
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Smooth scroll library became industry standard. Awwwards Agency of Year 2024."
+
+  - name: Vercel
+    url: vercel.com
+    lists: [web]
+    category: Developer Tools
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 4
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Dark-theme dev tools aesthetic. Monospace typography. Developer marketing benchmark."
+
+  - name: Aesop
+    url: aesop.com
+    lists: [web]
+    category: Luxury E-commerce
+    archetype: minimalist-precision
+    scores:
+      vis: 5
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Sensory-driven digital storefront. Luxury restraint — earth tones, whitespace, absence as design."
+
+  - name: GOV.UK
+    url: gov.uk
+    lists: [web]
+    category: Government
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 5
+      perf: 4
+      int: 3
+      emo: 3
+      den: 4
+      cnt: 4
+      par: 5
+    notes: "Accessibility-first IA masterclass. Design system adopted worldwide."
+
+  - name: Figma
+    url: figma.com
+    lists: [web, desktop]
+    category: Design Tool
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 5
+    notes: "Invented multiplayer design tools. Real-time collaboration on infinite canvas."
+
+  - name: Spotify Wrapped
+    url: spotify.com/wrapped
+    lists: [web]
+    category: Entertainment
+    archetype: bold-and-playful
+    scores:
+      vis: 5
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 4
+      par: 5
+    notes: "Shareable data-story cultural phenomenon. Animated chart reveals users want to post."
+
+  - name: Wise
+    url: wise.com
+    lists: [web]
+    category: Fintech
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 4
+      den: 4
+      cnt: 3
+      par: 3
+    notes: "Transparent honest UI — fees shown with pride, not hidden. Form design exemplar."
+
+  - name: NYT Interactive
+    url: nytimes.com/interactive
+    lists: [web]
+    category: Editorial
+    archetype: content-canvas
+    scores:
+      vis: 5
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 5
+      par: 4
+    notes: "Pioneering visual journalism + scroll narratives. Editorial typography benchmark."
+
+  - name: Raycast
+    url: raycast.com
+    lists: [web, desktop]
+    category: Developer Tools
+    archetype: developer-craft
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 5
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Keyboard-first extension ecosystem. Fuzzy search, plugin API, zero-mouse workflows."
+
+  - name: Igloo Inc
+    url: igloo.inc
+    lists: [web]
+    category: Creative
+    archetype: immersive-spectacle
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Awwwards SOTY 2024 pinnacle. Immersive web experience benchmark."
+
+  - name: McMaster-Carr
+    url: mcmaster.com
+    lists: [web]
+    category: Industrial E-commerce
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 5
+      perf: 4
+      int: 3
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 4
+    notes: "Best information architecture on the web. Millions of products, find anything in seconds."
+
+  - name: Bloomberg
+    url: bloomberg.com
+    lists: [web]
+    category: Finance/Editorial
+    archetype: information-powerhouse
+    scores:
+      vis: 4
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 5
+      cnt: 3
+      par: 3
+    notes: "Terminal-inspired info density scanned in seconds. Financial data as visual design."
+
+  - name: Readymag
+    url: readymag.com
+    lists: [web]
+    category: Design Tool
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Boundary-pushing non-template creative layouts. Hosts own WOTY awards."
+
+  - name: Headspace
+    url: headspace.com
+    lists: [web, mobile]
+    category: Health/Wellness
+    archetype: warm-and-human
+    scores:
+      vis: 5
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Custom illustration = therapeutic design. You feel calmer just opening it."
+
+  - name: Opal Tadpole
+    url: opal.so
+    lists: [web]
+    category: E-commerce
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "E-commerce design excellence. Awwwards E-commerce SOTY 2024."
+
+  - name: Ciechanowski
+    url: ciechanow.ski
+    lists: [web]
+    category: Educational Blog
+    archetype: content-canvas
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 4
+      den: 3
+      cnt: 4
+      par: 4
+    notes: "Handcrafted interactive explanations. Custom-coded visual learning."
+
+  - name: Robinhood
+    url: robinhood.com
+    lists: [web, mobile]
+    category: Fintech
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 5
+    notes: "Democratized investing through design simplicity. Dark + neon green. Also paradigm-breaker on mobile."
+
+  - name: Klarna
+    url: klarna.com
+    lists: [web]
+    category: Fintech
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Bold playful brand in conservative fintech. Simplified checkout flow."
+
+  - name: Revolut
+    url: revolut.com
+    lists: [web, mobile]
+    category: Fintech
+    archetype: information-powerhouse
+    scores:
+      vis: 4
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 3
+    notes: "Strong typographic hierarchy + subtle motion. Micro-interactions on every tap."
+
+  - name: Brutus Magazine
+    url: brutus.jp
+    lists: [web]
+    category: Editorial
+    archetype: content-canvas
+    scores:
+      vis: 4
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 4
+    notes: "'Both busy and minimalist' — Japanese web design. Typographic craft."
+
+  - name: Poolsuite
+    url: poolsuite.net
+    lists: [web]
+    category: Brand/Entertainment
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Retro-nostalgic 1990s OS recreation. Nostalgia as emotional design strategy."
+
+  - name: Framer
+    url: framer.com
+    lists: [web]
+    category: Design Tool
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Interactive demos, gallery as inspiration. Design tool marketing benchmark."
+
+  - name: Excalidraw
+    url: excalidraw.com
+    lists: [web]
+    category: Design Tool
+    archetype: warm-and-human
+    scores:
+      vis: 3
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Hand-drawn warmth in a precision category. Approachable empty canvas."
+
+  # ==========================================================================
+  # DESKTOP LIST (apps first appearing here)
+  # ==========================================================================
+
+  - name: Things 3
+    url: culturedcode.com/things
+    lists: [desktop, mobile]
+    category: Task Management
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 5
+      ia: 4
+      perf: 5
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Spatial unfolding animations reveal hierarchy. 'When vs Deadline' task philosophy. Native speed."
+
+  - name: Zen Browser
+    url: zen-browser.app
+    lists: [desktop]
+    category: Browser
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Open-source Firefox fork with Arc-like sidebar. Privacy-focused. Community favorite."
+
+  - name: Craft
+    url: craft.do
+    lists: [desktop, mobile]
+    category: Documents
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 4
+      ia: 3
+      perf: 5
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Native sub-50ms + block architecture. Makes Electron feel broken."
+
+  - name: Superhuman
+    url: superhuman.com
+    lists: [desktop]
+    category: Email
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 4
+      perf: 5
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "The 50ms response time target as a design value. Vim-style keyboard navigation."
+
+  - name: Warp
+    url: warp.dev
+    lists: [desktop]
+    category: Terminal
+    archetype: developer-craft
+    scores:
+      vis: 3
+      mot: 3
+      ia: 3
+      perf: 4
+      int: 4
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Block-based terminal output. Treating command results as manipulable objects. Rust performance."
+
+  - name: Procreate
+    url: procreate.com
+    lists: [desktop, mobile]
+    category: Digital Art
+    archetype: content-canvas
+    scores:
+      vis: 5
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 3
+    notes: "Touch-first gesture mastery. Pro power tools with invisible complexity. ADA 3x winner."
+
+  - name: Pixelmator Pro
+    url: pixelmator.com
+    lists: [desktop]
+    category: Image Editing
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 5
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Fully native macOS + ML-powered. Mac App of Year 2018."
+
+  - name: VS Code
+    url: code.visualstudio.com
+    lists: [desktop]
+    category: Code Editor
+    archetype: developer-craft
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 4
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 4
+    notes: "Command palette pioneer. Extension UX ecosystem. Dual settings UI (visual + JSON)."
+
+  - name: Bear
+    url: bear.app
+    lists: [desktop, mobile]
+    category: Notes
+    archetype: warm-and-human
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Typography-first inline Markdown. Typography IS the entire visual identity."
+
+  - name: iA Writer
+    url: ia.net/writer
+    lists: [desktop, mobile]
+    category: Writing
+    archetype: content-canvas
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 5
+      par: 3
+    notes: "Custom Mono/Duo/Quattro fonts. Focus mode where UI disappears for writing."
+
+  - name: Affinity Suite
+    url: affinity.serif.com
+    lists: [desktop]
+    category: Creative Suite
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 4
+      int: 3
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 3
+    notes: "Native performance + persona switching. One app, multiple professional creative workflows."
+
+  - name: Obsidian
+    url: obsidian.md
+    lists: [desktop]
+    category: Knowledge Management
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 4
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 4
+    notes: "Graph view as navigation paradigm. Extreme community-driven customizability."
+
+  - name: Spotify
+    url: spotify.com
+    lists: [desktop, mobile]
+    category: Music
+    archetype: content-canvas
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 5
+      par: 4
+    notes: "Dark-theme pioneer. Album art IS the interface. Content drives visual language."
+
+  - name: Fantastical
+    url: flexibits.com/fantastical
+    lists: [desktop]
+    category: Calendar
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 4
+      emo: 3
+      den: 5
+      cnt: 3
+      par: 3
+    notes: "Natural language live parse + info density. Calendar density without overwhelm."
+
+  - name: Blender
+    url: blender.org
+    lists: [desktop]
+    category: 3D Creation
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 3
+    notes: "Community-driven 2.8 UI overhaul that saved the tool. Complex IA done right."
+
+  - name: Ivory
+    url: tapbots.com/ivory
+    lists: [desktop]
+    category: Social
+    archetype: warm-and-human
+    scores:
+      vis: 4
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Playful micro-animations + 15 years of Mastodon/Twitter client craft."
+
+  - name: Mimestream
+    url: mimestream.com
+    lists: [desktop]
+    category: Email
+    archetype: minimalist-precision
+    scores:
+      vis: 3
+      mot: 3
+      ia: 3
+      perf: 5
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Pure native Swift/AppKit HIG email. Feels weightless. MacStories 'perfect'."
+
+  - name: DaVinci Resolve
+    url: blackmagicdesign.com/products/davinciresolve
+    lists: [desktop]
+    category: Video Editing
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 5
+      perf: 3
+      int: 3
+      emo: 3
+      den: 5
+      cnt: 3
+      par: 4
+    notes: "Page-based workflow for complex creative tools. Professional color grading + timeline UI."
+
+  - name: 1Password
+    url: 1password.com
+    lists: [desktop]
+    category: Security
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Vault organization + Watchtower alerts. Note: Electron v8 migration widely criticized."
+
+  - name: Reeder
+    url: reeder.app
+    lists: [desktop]
+    category: RSS
+    archetype: content-canvas
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 3
+    notes: "Unified timeline. Decade of refinement. Content flows without UI competing."
+
+  - name: Sketch
+    url: sketch.com
+    lists: [desktop]
+    category: Design Tool
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 5
+    notes: "Artboard paradigm pioneer. Created the design tool category on macOS."
+
+  - name: Ghostty
+    url: ghostty.org
+    lists: [desktop]
+    category: Terminal
+    archetype: developer-craft
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 5
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Native rendering (AppKit/GTK). Rust performance for terminal speed."
+
+  - name: Darkroom
+    url: darkroom.co
+    lists: [desktop, mobile]
+    category: Photo Editing
+    archetype: content-canvas
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 3
+    notes: "Dark-mode-only as functional requirement. Photos always brightest element."
+
+  - name: CARROT Weather
+    url: meetcarrot.com
+    lists: [desktop, mobile]
+    category: Weather
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 4
+      cnt: 3
+      par: 4
+    notes: "5 personality modes. Utility with genuine character. Custom dashboards."
+
+  - name: Telegram
+    url: telegram.org
+    lists: [desktop]
+    category: Messaging
+    archetype: minimalist-precision
+    scores:
+      vis: 3
+      mot: 3
+      ia: 3
+      perf: 4
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Native per-platform implementation. Speed-first messaging."
+
+  - name: Apple Keynote
+    url: apple.com/keynote
+    lists: [desktop]
+    category: Presentations
+    archetype: immersive-spectacle
+    scores:
+      vis: 4
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Magic Move transitions. Cinematic presentation paradigm."
+
+  # ==========================================================================
+  # MOBILE LIST (apps first appearing here)
+  # ==========================================================================
+
+  - name: Flighty
+    url: flighty.com
+    lists: [mobile]
+    category: Flight Tracking
+    archetype: information-powerhouse
+    scores:
+      vis: 5
+      mot: 3
+      ia: 4
+      perf: 4
+      int: 5
+      emo: 3
+      den: 5
+      cnt: 3
+      par: 4
+    notes: "Airport-signage data viz. Live Activities. Altitude graphs + timeline scrubbing."
+
+  - name: Halide
+    url: halide.cam
+    lists: [mobile]
+    category: Camera
+    archetype: content-canvas
+    scores:
+      vis: 5
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 5
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 4
+    notes: "One-handed gesture controls for muscle memory. 'We made a camera, not an app.'"
+
+  - name: Duolingo
+    url: duolingo.com
+    lists: [mobile]
+    category: Education
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Gamification UX masterclass. Streak mechanics, confetti, Duo owl emotional investment."
+
+  - name: Airbnb
+    url: airbnb.com
+    lists: [mobile]
+    category: Travel
+    archetype: paradigm-breaker
+    scores:
+      vis: 4
+      mot: 4
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 5
+    notes: "Created Lottie animation library. Photo-first marketplace. Progressive disclosure."
+
+  - name: (Not Boring) Habits
+    url: notboring.software
+    lists: [mobile]
+    category: Habits
+    archetype: bold-and-playful
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "SceneKit 3D game engine in a utility app. Game-quality rendering in a habit tracker."
+
+  - name: Neva
+    url: nevagame.com
+    lists: [mobile]
+    category: Games
+    archetype: immersive-spectacle
+    scores:
+      vis: 5
+      mot: 5
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Every frame a painting. Visual-emotional storytelling. ADA 2025 Social Impact + Visuals."
+
+  - name: Balatro
+    url: playbalatro.com
+    lists: [mobile]
+    category: Games
+    archetype: bold-and-playful
+    scores:
+      vis: 5
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 4
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Precisely calibrated solo-dev card game. Hand-crafted art with tuned visual feedback."
+
+  - name: Calm
+    url: calm.com
+    lists: [mobile]
+    category: Meditation
+    archetype: warm-and-human
+    scores:
+      vis: 4
+      mot: 4
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Design that literally lowers your heart rate. Color, motion, sound as one system."
+
+  - name: Kino
+    url: kino.camera
+    lists: [mobile]
+    category: Camera/Video
+    archetype: content-canvas
+    scores:
+      vis: 5
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 3
+    notes: "Pro cinematic video camera with film-stock interface. iPhone App of Year 2024."
+
+  - name: Uber
+    url: uber.com
+    lists: [mobile]
+    category: Transport
+    archetype: paradigm-breaker
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 4
+      int: 4
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 5
+    notes: "Created the ride-sharing UX paradigm. Predictive UI. Pattern everyone copies."
+
+  - name: Gentler Streak
+    url: gentlerstreak.com
+    lists: [mobile]
+    category: Fitness
+    archetype: warm-and-human
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 5
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Empathetic watercolor + kind language vs guilt-driven fitness. ADA 2024."
+
+  - name: Streaks
+    url: streaksapp.com
+    lists: [mobile]
+    category: Habits
+    archetype: minimalist-precision
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 4
+      par: 3
+    notes: "Ring-based single visual metaphor. Maximum restraint. ADA 2016."
+
+  - name: Slack
+    url: slack.com
+    lists: [mobile]
+    category: Communication
+    archetype: bold-and-playful
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Colorful/friendly + whimsical copy. Onboarding with personality. Empty states done right."
+
+  - name: Any Distance
+    url: anydistance.co
+    lists: [mobile]
+    category: Fitness
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Bold oversized type. Arresting fitness data visualization. ADA 2023."
+
+  - name: Strava
+    url: strava.com
+    lists: [mobile]
+    category: Fitness/Social
+    archetype: warm-and-human
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 4
+    notes: "Turns solo workouts into social experience. Segments, kudos, leaderboards."
+
+  - name: TikTok
+    url: tiktok.com
+    lists: [mobile]
+    category: Social Video
+    archetype: paradigm-breaker
+    scores:
+      vis: 3
+      mot: 3
+      ia: 3
+      perf: 4
+      int: 4
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 5
+    notes: "Zero chrome — content IS interface. Vertical swipe copied by everyone. Ethics: addiction dark patterns."
+
+  - name: Cash App
+    url: cash.app
+    lists: [mobile]
+    category: Payments
+    archetype: bold-and-playful
+    scores:
+      vis: 4
+      mot: 3
+      ia: 3
+      perf: 3
+      int: 3
+      emo: 4
+      den: 3
+      cnt: 3
+      par: 3
+    notes: "Bold brand + custom illustration + speed. Confident fintech personality."
+
+  - name: Watch Duty
+    url: watchduty.org
+    lists: [mobile]
+    category: Safety
+    archetype: information-powerhouse
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 4
+      cnt: 3
+      par: 3
+    notes: "Life-saving crisis info at a glance. What matters most surfaces first under stress."
+
+  - name: Pinterest
+    url: pinterest.com
+    lists: [mobile]
+    category: Visual Discovery
+    archetype: content-canvas
+    scores:
+      vis: 3
+      mot: 3
+      ia: 4
+      perf: 3
+      int: 3
+      emo: 3
+      den: 3
+      cnt: 5
+      par: 5
+    notes: "Masonry grid = industry standard. Navigation is invisible. Visual discovery paradigm."
+
+# ---------------------------------------------------------------------------
+# Ethics Flags (apps with documented ethical concerns)
+# ---------------------------------------------------------------------------
+ethics_flags:
+  - app: Robinhood
+    concern: Gamification harm
+    detail: "$7.5M FINRA fine (2021) — confetti animations contributed to uninformed trading and user harm."
+  - app: TikTok
+    concern: Dark patterns & addiction
+    detail: "Active lawsuits — zero-chrome design deliberately optimized for addiction. Infinite scroll, autoplay."
